@@ -1,0 +1,351 @@
+[
+  {
+    "id": "1",
+    "name": "Sample Gallery 1",
+    "category": "gallery",
+    "lat": 31.959096,
+    "lon": 35.918631,
+    "interests": [
+      "history",
+      "art"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "hidden_level": 1,
+    "visit_minutes": 60,
+    "photos": [
+      "DCIM/1.jpg",
+      "DCIM/3.jpg"
+    ],
+    "status": "open",
+    "ok_to_list": "public",
+    "price": "$",
+    "opening_hours": "Sat-Thu 09:00-17:00",
+    "step_free": "yes",
+    "what_it_is": "SAMPLE TEXT. A fake gallery used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this gallery.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": "SAMPLE TEXT. A short local story would go here."
+  },
+  {
+    "id": "2",
+    "name": "Sample Park 1",
+    "category": "viewpoint",
+    "lat": 31.958723,
+    "lon": 35.919501,
+    "interests": [
+      "views",
+      "quiet"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset"
+    ],
+    "hidden_level": 1,
+    "visit_minutes": 20,
+    "photos": [
+      "DCIM/2.jpg"
+    ],
+    "status": "open",
+    "ok_to_list": "public",
+    "price": "free",
+    "opening_hours": "Always open",
+    "step_free": "yes",
+    "what_it_is": "SAMPLE TEXT. A fake viewpoint used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this viewpoint.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  },
+  {
+    "id": "3",
+    "name": "Sample Cafe 1",
+    "category": "cafe",
+    "lat": 31.958477,
+    "lon": 35.920388,
+    "interests": [
+      "food",
+      "quiet"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "hidden_level": 2,
+    "visit_minutes": 30,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "yes",
+    "price": "$$",
+    "opening_hours": "Daily 08:00-23:00",
+    "step_free": "partly",
+    "what_it_is": "SAMPLE TEXT. A fake cafe used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this cafe.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  },
+  {
+    "id": "4",
+    "name": "Sample Bakery 1",
+    "category": "bakery",
+    "lat": 31.958226,
+    "lon": 35.921283,
+    "interests": [
+      "food"
+    ],
+    "times": [
+      "morning"
+    ],
+    "hidden_level": 2,
+    "visit_minutes": 10,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "yes",
+    "price": "$",
+    "opening_hours": "Daily 06:00-14:00",
+    "step_free": "yes",
+    "what_it_is": "SAMPLE TEXT. A fake bakery used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this bakery.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": "SAMPLE TEXT. A short local story would go here."
+  },
+  {
+    "id": "5",
+    "name": "Sample Mural 1",
+    "category": "mural",
+    "lat": 31.957659,
+    "lon": 35.922254,
+    "interests": [
+      "art"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "hidden_level": 2,
+    "visit_minutes": 10,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "public",
+    "price": "free",
+    "opening_hours": "Always visible",
+    "step_free": "yes",
+    "what_it_is": "SAMPLE TEXT. A fake mural used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this mural.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  },
+  {
+    "id": "6",
+    "name": "Sample Shop 1",
+    "category": "shop",
+    "lat": 31.956644,
+    "lon": 35.923723,
+    "interests": [
+      "art",
+      "shopping"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "hidden_level": 3,
+    "visit_minutes": 20,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "yes",
+    "price": "$$",
+    "opening_hours": "Sat-Thu 11:00-20:00",
+    "step_free": "no",
+    "what_it_is": "SAMPLE TEXT. A fake shop used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this shop.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  },
+  {
+    "id": "7",
+    "name": "Sample Church 1",
+    "category": "landmark",
+    "lat": 31.956833,
+    "lon": 35.925216,
+    "interests": [
+      "history",
+      "quiet"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "hidden_level": 1,
+    "visit_minutes": 20,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "public",
+    "price": "free",
+    "opening_hours": "Check before visiting",
+    "step_free": "partly",
+    "what_it_is": "SAMPLE TEXT. A fake landmark used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this landmark.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": "SAMPLE TEXT. A short local story would go here."
+  },
+  {
+    "id": "8",
+    "name": "Sample Square 1",
+    "category": "landmark",
+    "lat": 31.956007,
+    "lon": 35.925893,
+    "interests": [
+      "history",
+      "food",
+      "views"
+    ],
+    "times": [
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "hidden_level": 1,
+    "visit_minutes": 20,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "public",
+    "price": "free",
+    "opening_hours": "Always open",
+    "step_free": "yes",
+    "what_it_is": "SAMPLE TEXT. A fake landmark used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this landmark.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  },
+  {
+    "id": "9",
+    "name": "Sample Restaurant 1",
+    "category": "restaurant",
+    "lat": 31.956373,
+    "lon": 35.926916,
+    "interests": [
+      "food"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "hidden_level": 2,
+    "visit_minutes": 60,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "yes",
+    "price": "$$$",
+    "opening_hours": "Daily 12:00-00:00",
+    "step_free": "partly",
+    "what_it_is": "SAMPLE TEXT. A fake restaurant used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this restaurant.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  },
+  {
+    "id": "10",
+    "name": "Sample Bar 1",
+    "category": "bar",
+    "lat": 31.955611,
+    "lon": 35.927745,
+    "interests": [
+      "food",
+      "nightlife"
+    ],
+    "times": [
+      "evening"
+    ],
+    "hidden_level": 3,
+    "visit_minutes": 60,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "yes",
+    "price": "$$$",
+    "opening_hours": "Daily 18:00-01:00",
+    "step_free": "no",
+    "what_it_is": "SAMPLE TEXT. A fake bar used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this bar.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": "SAMPLE TEXT. A short local story would go here."
+  },
+  {
+    "id": "11",
+    "name": "Sample Viewpoint 1",
+    "category": "viewpoint",
+    "lat": 31.95462,
+    "lon": 35.928941,
+    "interests": [
+      "views",
+      "quiet"
+    ],
+    "times": [
+      "sunset"
+    ],
+    "hidden_level": 3,
+    "visit_minutes": 20,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "public",
+    "price": "free",
+    "opening_hours": "Always open",
+    "step_free": "no",
+    "what_it_is": "SAMPLE TEXT. A fake viewpoint used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this viewpoint.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  },
+  {
+    "id": "12",
+    "name": "Sample Stay 1",
+    "category": "stay",
+    "lat": 31.954853,
+    "lon": 35.930239,
+    "interests": [],
+    "times": [
+      "morning"
+    ],
+    "hidden_level": 2,
+    "visit_minutes": 10,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "yes",
+    "price": "$$",
+    "opening_hours": "Reception 24h",
+    "step_free": "yes",
+    "what_it_is": "SAMPLE TEXT. A fake stay used to test the app.",
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this stay.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  },
+  {
+    "id": "15",
+    "name": "Sample Stairway 1",
+    "category": "stairway",
+    "lat": 31.953901,
+    "lon": 35.931076,
+    "interests": [
+      "history",
+      "views"
+    ],
+    "times": [
+      "morning",
+      "sunset"
+    ],
+    "hidden_level": 2,
+    "visit_minutes": 20,
+    "photos": [],
+    "status": "open",
+    "ok_to_list": "public",
+    "price": "free",
+    "opening_hours": "Always open",
+    "step_free": "no",
+    "what_it_is": null,
+    "why_nice": "SAMPLE TEXT. Why someone would enjoy this stairway.",
+    "tip": "SAMPLE TEXT. A short practical tip.",
+    "local_story": null
+  }
+]

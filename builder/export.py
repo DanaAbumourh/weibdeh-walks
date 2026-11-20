@@ -1,4 +1,5 @@
 import fiona
+import json
 
 GPKG = "data/sample.gpkg"
 LAYER = "places"
@@ -21,12 +22,20 @@ TIMES = {
 
 PHOTO_FIELDS = ["photo_1", "photo_2", "photo_3"]
 
+WEIBDEH_GEOM = {
+    "min_lat": 31.948,
+    "max_lat": 31.966,
+    "min_lon": 35.910,
+    "max_lon": 35.938,
+}
+
 
 def read_features(path, layer):
     # return features as a list
     with fiona.open(path, layer=layer) as src:
         return list(src)
-        
+
+
 def ticked(props, field_dict):
     # returns a list of ticked fields
     labels = []
@@ -41,7 +50,6 @@ def to_place(feat):
     props = feat.properties
 
     x, y = feat.geometry.coordinates
-    
 
     photos = []
     for photo_field in PHOTO_FIELDS:
@@ -73,10 +81,72 @@ def to_place(feat):
         "tip": props["tip"],
         "local_story": props["local_story"],
     }
-    
-if __name__ == "__main__":
-    feats = read_features(GPKG, LAYER)
+
+
+def check_place(place):
+    # return a list of problems in a place
+
+    problems = []
+
+    if not place["name"]:
+        problems.append(("error", "place has no name"))
+    if place["ok_to_list"] not in ["yes", "public"]:
+        problems.append(("skip", "it's not okay to list"))
+    if place["status"] == "closed":
+        problems.append(("skip", "place is closed"))
+    if not place["interests"]:
+        problems.append(("warning", "no interests ticked"))
+    if not place["what_it_is"]:
+        problems.append(("warning", "no info about what it is"))
+    if not (
+        WEIBDEH_GEOM["min_lat"] <= place["lat"] <= WEIBDEH_GEOM["max_lat"]
+        and WEIBDEH_GEOM["min_lon"] <= place["lon"] <= WEIBDEH_GEOM["max_lon"]
+    ):
+        problems.append(("error", "place falls outside Al Weibdeh boundaries"))
+
+    return problems
+
+
+def load_places(gpkg, layer):
+    """Read, convert and check every place. Print a report and return the kept places."""
+    feats = read_features(gpkg, layer)
+
+    kept = []
+    skipped = 0
+    errors = 0
+    warnings = 0
+
     for feat in feats:
         place = to_place(feat)
-        print(place)
+        problems = check_place(place)
+        label = place["name"] or f"id {place['id']}"
 
+        for level, message in problems:
+            print(f"{label:<20} | {level:<7} | {message}")
+
+        levels = [level for level, message in problems]
+        if "warning" in levels:
+            warnings += 1
+        if "error" in levels:
+            errors += 1
+        elif "skip" in levels:
+            skipped += 1
+        else:
+            kept.append(place)
+
+    print()
+    print(
+        f"read {len(feats)} | kept {len(kept)} | skipped {skipped} "
+        f"| errors {errors} | warnings {warnings}"
+    )
+    return kept
+
+
+def write_json(places, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(places, f, ensure_ascii=False, indent=2)
+
+
+if __name__ == "__main__":
+    places = load_places(GPKG, LAYER)
+    write_json(places, "docs/places.json")
