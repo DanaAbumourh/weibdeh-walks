@@ -142,9 +142,9 @@ def load_places(gpkg, layer):
     return kept
 
 
-def write_json(places, path):
+def write_json(data, path):
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(places, f, ensure_ascii=False, indent=2)
+        json.dump(data, f, ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":
