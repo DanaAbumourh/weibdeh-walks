@@ -52,7 +52,7 @@ def plan(
     interests: str = "",
     hour: int = -1,
 ):
-    """Plan a walking route from a start point and print it."""
+
     if minutes not in [60, 90, 120, 180]:
         typer.echo("Choose a valid trip duration.")
         raise typer.Exit()

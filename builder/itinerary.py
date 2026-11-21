@@ -5,6 +5,8 @@ AFTERNOON_START = 12
 SUNSET_START = 16
 EVENING_START = 18
 
+MAX_VISIT_FOR_COMPARE = 30
+
 
 def time_of_day(hour):
     if MORNING_START <= hour < AFTERNOON_START:
@@ -55,12 +57,16 @@ def find_options(
         cost = walk + place["visit_minutes"]
         if cost > time_left:
             continue
+
+        compare_cost = walk + min(place["visit_minutes"], MAX_VISIT_FOR_COMPARE)
+
         options.append(
             {
                 "i": i,
                 "score": score(place, interests),
                 "walk": walk,
                 "cost": cost,
+                "compare_cost": compare_cost,
             }
         )
 
@@ -74,7 +80,12 @@ def pick_best(options):
             best = option
         elif option["score"] > best["score"]:
             best = option
-        elif option["score"] == best["score"] and option["walk"] < best["walk"]:
+        # elif option["score"] == best["score"] and option["walk"] < best["walk"]:
+        #     best = option
+        elif (
+            option["score"] == best["score"]
+            and option["compare_cost"] < best["compare_cost"]
+        ):
             best = option
 
     return best
