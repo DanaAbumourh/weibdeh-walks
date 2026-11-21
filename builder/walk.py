@@ -9,7 +9,7 @@ BASE_URL = "https://routing.openstreetmap.de/routed-foot/table/v1/driving"
 HEADERS = {"User-Agent": "weibdeh-walks/0.1 (github.com/DanaAbumourh/weibdeh-walks)"}
 
 
-def read_places(path="docs/places.json"):
+def read_json(path="docs/places.json"):
     with open(path, "r", encoding="utf-8") as file:
         return json.load(file)
 
@@ -105,7 +105,7 @@ def first_leg_minutes(start_lat, start_lon, coords):
 if __name__ == "__main__":
     places_file = "docs/places.json"
     walk_matrix_file = "docs/walk_matrix.json"
-    places = read_places(places_file)
+    places = read_json(places_file)
     coords = to_coordinate_string(places)
 
     if is_up_to_date(walk_matrix_file, coords):
@@ -113,5 +113,5 @@ if __name__ == "__main__":
     else:
         update_matrix(places, coords, walk_matrix_file)
 
-    first = first_leg_minutes(31.9595, 35.9180, coords)
-    print(first, len(first))
+    # first = first_leg_minutes(31.9595, 35.9180, coords)
+    # print(first, len(first))

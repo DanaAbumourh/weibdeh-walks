@@ -1,6 +1,6 @@
 import typer
 from builder.export import write_json, load_places
-from builder.walk import read_places, to_coordinate_string, is_up_to_date, update_matrix
+from builder.walk import read_json, to_coordinate_string, is_up_to_date, update_matrix
 
 app = typer.Typer()
 
@@ -26,7 +26,7 @@ def walk(
     force: bool = False,
 ):
     """Fetch walking times between all places and save the matrix."""
-    places = read_places(places_file)
+    places = read_json(places_file)
     coords = to_coordinate_string(places)
 
     if not force and is_up_to_date(out, coords):
