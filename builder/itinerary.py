@@ -109,6 +109,29 @@ def plan_route(places, minutes, first_leg, interests, total_minutes, tod):
     return route
 
 
+def summarise(route):
+    walk_sum = 0
+    visit_sum = 0
+    for place in route:
+        walk_sum += place["walk"]
+        visit_sum += place["visit"]
+    return {
+        "stops": len(route),
+        "walk": walk_sum,
+        "visit": visit_sum,
+        "total": walk_sum + visit_sum,
+    }
+
+
+def check_same_order(places, matrix):
+    """Stop if places.json and walk_matrix.json don't list the same places in the same order."""
+    place_ids = [place["id"] for place in places]
+    if place_ids != matrix["ids"]:
+        raise RuntimeError(
+            "places.json and walk_matrix.json are out of sync. Run python -m builder walk again."
+        )
+
+
 if __name__ == "__main__":
     places = read_json("docs/places.json")
     matrix = read_json("docs/walk_matrix.json")
