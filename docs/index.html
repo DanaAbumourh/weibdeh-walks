@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Weibdeh Walks</title>
+</head>
+
+<body>
+  <form id="route-form">
+    <fieldset>
+      <legend>What do you like?</legend>
+      <label><input type="checkbox" name="interest" value="history"> History</label>
+      <label><input type="checkbox" name="interest" value="food"> Food</label>
+      <label><input type="checkbox" name="interest" value="views"> Views</label>
+      <label><input type="checkbox" name="interest" value="art"> Art</label>
+      <label><input type="checkbox" name="interest" value="quiet"> Quiet</label>
+      <label><input type="checkbox" name="interest" value="shopping"> Shopping</label>
+      <label><input type="checkbox" name="interest" value="nightlife"> Nightlife</label>
+    </fieldset>
+
+    <label>
+      How long?
+      <select id="minutes">
+        <option value="60">1 hour</option>
+        <option value="90">1.5 hours</option>
+        <option value="120">2 hours</option>
+        <option value="180">3 hours</option>
+      </select>
+    </label>
+
+    <p>
+      <button type="button" id="locate">Use my location</button>
+      or tap the map to choose a start point.
+    </p>
+    <p id="start-status">No start point yet.</p>
+
+    <button type="submit">Build route</button>
+    <p><small>Your start point is sent to the OpenStreetMap routing server (FOSSGIS) to calculate walking times.</small>
+    </p>
+  </form>
+
+  <div id="results"></div>
+
+    <!-- Details of one place. Hidden until the visitor taps a place. -->
+  <section id="stop-view" hidden>
+    <button type="button" id="stop-close">Close</button>
+    <h2 id="stop-name"></h2>
+
+    <img id="stop-photo" alt="" hidden>
+
+    <div id="stop-what-block">
+      <h3>What it is</h3>
+      <p id="stop-what"></p>
+    </div>
+
+    <div id="stop-why-block">
+      <h3>Why it's nice</h3>
+      <p id="stop-why"></p>
+    </div>
+
+    <div id="stop-tip-block">
+      <h3>Tip</h3>
+      <p id="stop-tip"></p>
+    </div>
+
+    <!-- The audio player goes here in Phase 6 -->
+    <div id="stop-audio">
+      <p><small>Audio guide coming soon.</small></p>
+    </div>
+  </section>
+
+  <div id="map"></div>
+
+  <script src="js/itinerary.js"></script>
+  <script type="importmap">
+    { "imports": { "leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js" } }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
