@@ -38,3 +38,9 @@
   font: inherit;
   cursor: pointer;
 }
+
+/* The "Walk there" link in the route list */
+.walk-link {
+  margin-left: 6px;
+  font-size: 0.9em;
+}

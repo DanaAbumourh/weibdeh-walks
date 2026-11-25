@@ -323,8 +323,19 @@ document.getElementById("route-form").addEventListener("submit", async (event) =
         nameButton.textContent = stop.name;
         nameButton.addEventListener("click", () => show_stop(place));
 
+        // A link that opens Google Maps with walking directions to this stop.
+        // No origin is given, so Google starts from wherever the visitor is when they tap it.
+        // Google wants "lat,lon" here (lat first, like Leaflet).
+        const walkLink = document.createElement("a");
+        walkLink.href = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}&travelmode=walking`;
+        walkLink.textContent = "Walk there";
+        walkLink.target = "_blank";   // open in a new tab (or the Google Maps app on a phone)
+        walkLink.rel = "noopener";    // standard safety setting for links that open a new tab
+        walkLink.className = "walk-link";
+
         item.appendChild(nameButton);
-        item.append(` walk ${stop.walk} min, visit ${stop.visit} min`);
+        item.append(` walk ${stop.walk} min, visit ${stop.visit} min `);
+        item.appendChild(walkLink);
         list.appendChild(item);
     }
     results.textContent = `${summary.stops} stops, walking ${summary.walk} min, visiting ${summary.visit} min, total ${summary.total} of ${minutes} min`;
