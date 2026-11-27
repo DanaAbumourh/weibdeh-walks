@@ -245,7 +245,7 @@ document.getElementById("route-form").addEventListener("submit", async (event) =
 
     // Read the visitor's choices from the form.
     const interests = [...document.querySelectorAll('input[name="interest"]:checked')].map(box => box.value);
-    const minutes = Number(document.getElementById("minutes").value);
+    const minutes = Number(document.querySelector('input[name="minutes"]:checked').value);
     const tod = time_of_day(new Date().getHours()); // morning, afternoon, sunset or evening, from the phone's clock
 
     results.textContent = "Planning your route...";
@@ -332,11 +332,23 @@ document.getElementById("route-form").addEventListener("submit", async (event) =
         walkLink.rel = "noopener";    // standard safety setting for links that open a new tab
         walkLink.className = "walk-link";
 
-        item.appendChild(nameButton);
-        item.append(` walk ${stop.walk} min, visit ${stop.visit} min `);
-        item.appendChild(walkLink);
+        // The walking and visiting minutes, in small grey text under the name.
+        const meta = document.createElement("span");
+        meta.className = "stop-meta";
+        meta.textContent = `Walk ${stop.walk} min, visit ${stop.visit} min`;
+
+        // The name and minutes sit together on the left, the link on the right.
+        const info = document.createElement("div");
+        info.className = "stop-info";
+        info.append(nameButton, meta);
+
+        item.append(info, walkLink);
         list.appendChild(item);
     }
-    results.textContent = `${summary.stops} stops, walking ${summary.walk} min, visiting ${summary.visit} min, total ${summary.total} of ${minutes} min`;
-    results.appendChild(list);
+
+    const summaryLine = document.createElement("p");
+    summaryLine.className = "summary";
+    summaryLine.textContent = `${summary.stops} stops, walking ${summary.walk} min, visiting ${summary.visit} min, total ${summary.total} of ${minutes} min`;
+
+    results.replaceChildren(summaryLine, list);
 });

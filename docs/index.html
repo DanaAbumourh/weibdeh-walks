@@ -6,72 +6,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚶</text></svg>">
   <title>Weibdeh Walks</title>
 </head>
 
 <body>
-  <!-- The visitor's choices. app.js reads them when "Build route" is pressed. -->
-  <form id="route-form">
-    <fieldset>
-      <legend>What do you like?</legend>
-      <label><input type="checkbox" name="interest" value="history"> History</label>
-      <label><input type="checkbox" name="interest" value="food"> Food</label>
-      <label><input type="checkbox" name="interest" value="views"> Views</label>
-      <label><input type="checkbox" name="interest" value="art"> Art</label>
-      <label><input type="checkbox" name="interest" value="quiet"> Quiet</label>
-      <label><input type="checkbox" name="interest" value="shopping"> Shopping</label>
-      <label><input type="checkbox" name="interest" value="nightlife"> Nightlife</label>
-    </fieldset>
+  <!-- The page has three parts: the header, the map and the side panel.
+       style.css places them: stacked on a phone, side by side on a bigger screen. -->
+  <div class="app">
 
-    <label>
-      How long?
-      <select id="minutes">
-        <option value="60">1 hour</option>
-        <option value="90">1.5 hours</option>
-        <option value="120">2 hours</option>
-        <option value="180">3 hours</option>
-      </select>
-    </label>
+    <header class="brand">
+      <h1>Weibdeh Walks</h1>
+      <p>Hidden spots in Jabal Al-Weibdeh, one walk at a time.</p>
+    </header>
 
-    <p>
-      <button type="button" id="locate">Use my location</button>
-      or tap the map to choose a start point.
-    </p>
-    <p id="start-status">No start point yet.</p>
+    <div id="map"></div>
 
-    <button type="submit">Build route</button>
-    <!-- Privacy note: tells the visitor where their location goes. -->
-    <p><small>Your start point is sent to the OpenStreetMap routing server (FOSSGIS) to calculate walking times. "Walk there" opens Google Maps.</small></p>
-  </form>
+    <div class="panel">
 
-  <!-- The route summary and list of stops go here. -->
-  <div id="results"></div>
+      <!-- The visitor's choices. app.js reads them when "Build route" is pressed. -->
+      <form id="route-form" class="card">
 
-  <!-- Details of one place. Hidden until the visitor taps a place. -->
-  <section id="stop-view" hidden>
-    <button type="button" id="stop-close">Close</button>
-    <h2 id="stop-name"></h2>
+        <fieldset>
+          <legend>What do you like?</legend>
+          <!-- Each chip is a checkbox. The span is the part you see. -->
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="interest" value="history"><span>🏛️ History</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="food"><span>🍽️ Food</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="views"><span>🌇 Views</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="art"><span>🎨 Art</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="quiet"><span>🌿 Quiet</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="shopping"><span>🛍️ Shopping</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="nightlife"><span>🌙 Nightlife</span></label>
+          </div>
+        </fieldset>
 
-    <img id="stop-photo" alt="" hidden>
+        <fieldset>
+          <legend>How long do you have?</legend>
+          <!-- Radio buttons, so only one can be picked. -->
+          <div class="segmented">
+            <label><input type="radio" name="minutes" value="60" checked><span>1 h</span></label>
+            <label><input type="radio" name="minutes" value="90"><span>1.5 h</span></label>
+            <label><input type="radio" name="minutes" value="120"><span>2 h</span></label>
+            <label><input type="radio" name="minutes" value="180"><span>3 h</span></label>
+          </div>
+        </fieldset>
 
-    <div id="stop-what-block">
-      <h3>What it is</h3>
-      <p id="stop-what"></p>
+        <fieldset>
+          <legend>Where do you start?</legend>
+          <div class="start-row">
+            <button type="button" id="locate" class="btn btn-light">📍 Use my location</button>
+            <span class="muted">or tap the map</span>
+          </div>
+          <p id="start-status" class="status">No start point yet.</p>
+        </fieldset>
+
+        <button type="submit" class="btn btn-main">Build route</button>
+
+        <!-- Privacy note: tells the visitor where their location goes. -->
+        <p class="small muted">
+          Your start point is sent to the OpenStreetMap routing server (FOSSGIS)
+          to calculate walking times. "Walk there" opens Google Maps.
+        </p>
+      </form>
+
+      <!-- The route summary and list of stops go here. Hidden while empty. -->
+      <div id="results" class="card" aria-live="polite"></div>
+
+      <!-- Details of one place. Hidden until the visitor taps a place. -->
+      <section id="stop-view" class="card" hidden>
+        <button type="button" id="stop-close" class="close" aria-label="Close">×</button>
+        <img id="stop-photo" alt="" hidden>
+        <h2 id="stop-name"></h2>
+
+        <div id="stop-what-block">
+          <h3>What it is</h3>
+          <p id="stop-what"></p>
+        </div>
+
+        <div id="stop-why-block">
+          <h3>Why it's nice</h3>
+          <p id="stop-why"></p>
+        </div>
+
+        <div id="stop-tip-block" class="tip">
+          <h3>Tip</h3>
+          <p id="stop-tip"></p>
+        </div>
+      </section>
+
     </div>
-
-    <div id="stop-why-block">
-      <h3>Why it's nice</h3>
-      <p id="stop-why"></p>
-    </div>
-
-    <div id="stop-tip-block">
-      <h3>Tip</h3>
-      <p id="stop-tip"></p>
-    </div>
-
-  </section>
-
-  <div id="map"></div>
+  </div>
 
   <!-- itinerary.js (the planning rules) loads first, so app.js can use its functions. -->
   <script src="js/itinerary.js"></script>
