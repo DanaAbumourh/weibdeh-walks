@@ -15,10 +15,11 @@ from qgis.core import (
 
 layer = QgsProject.instance().mapLayersByName("places")[0]
 fields = layer.fields()
-missing = []
+missing = []  # field names we couldn't find, reported at the end
 
 
 def idx(name):
+    """Return the field's position, or -1 (and note it as missing) if it doesn't exist."""
     i = fields.indexFromName(name)
     if i == -1:
         missing.append(name)
@@ -26,23 +27,26 @@ def idx(name):
 
 
 def widget(name, wtype, config=None):
+    """Set the form widget (dropdown, checkbox, ...) for one field."""
     i = idx(name)
     if i != -1:
         layer.setEditorWidgetSetup(i, QgsEditorWidgetSetup(wtype, config or {}))
 
 
 def value_map(name, pairs):
-    # pairs: list of (stored value, label shown in the form)
+    """Make the field a dropdown. pairs: list of (stored value, label shown in the form)."""
     widget(name, "ValueMap", {"map": [{label: value} for value, label in pairs]})
 
 
 def default(name, expression):
+    """Fill the field with this QGIS expression when a new place is added."""
     i = idx(name)
     if i != -1:
         layer.setDefaultValueDefinition(i, QgsDefaultValue(expression, False))
 
 
 def alias(name, text):
+    """Show a friendlier name for the field in the form."""
     i = idx(name)
     if i != -1:
         layer.setFieldAlias(i, text)

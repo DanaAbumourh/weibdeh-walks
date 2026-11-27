@@ -10,6 +10,7 @@
 </head>
 
 <body>
+  <!-- The visitor's choices. app.js reads them when "Build route" is pressed. -->
   <form id="route-form">
     <fieldset>
       <legend>What do you like?</legend>
@@ -39,14 +40,14 @@
     <p id="start-status">No start point yet.</p>
 
     <button type="submit">Build route</button>
-    <!-- <p><small>Your start point is sent to the OpenStreetMap routing server (FOSSGIS) to calculate walking times.</small> -->
-      <p><small>Your start point is sent to the OpenStreetMap routing server (FOSSGIS) to calculate walking times. "Walk there" opens Google Maps.</small></p>
-    <!-- </p> -->
+    <!-- Privacy note: tells the visitor where their location goes. -->
+    <p><small>Your start point is sent to the OpenStreetMap routing server (FOSSGIS) to calculate walking times. "Walk there" opens Google Maps.</small></p>
   </form>
 
+  <!-- The route summary and list of stops go here. -->
   <div id="results"></div>
 
-    <!-- Details of one place. Hidden until the visitor taps a place. -->
+  <!-- Details of one place. Hidden until the visitor taps a place. -->
   <section id="stop-view" hidden>
     <button type="button" id="stop-close">Close</button>
     <h2 id="stop-name"></h2>
@@ -72,7 +73,9 @@
 
   <div id="map"></div>
 
+  <!-- itinerary.js (the planning rules) loads first, so app.js can use its functions. -->
   <script src="js/itinerary.js"></script>
+  <!-- Lets app.js write "import ... from 'leaflet'". -->
   <script type="importmap">
     { "imports": { "leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js" } }
   </script>

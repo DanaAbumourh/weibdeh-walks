@@ -1,9 +1,12 @@
+# export.py
+# Reads the places collected in QGIS / QField (a GeoPackage), checks each one,
+# and writes the good ones to docs/places.json for the web app.
+
 import fiona
 import json
 
-GPKG = "data/sample.gpkg"
-LAYER = "places"
-
+# The gpkg stores each interest and time as a 1/0 field.
+# These map the field name to the word the app uses.
 INTERESTS = {
     "int_history": "history",
     "int_food": "food",
@@ -22,6 +25,8 @@ TIMES = {
 
 PHOTO_FIELDS = ["photo_1", "photo_2", "photo_3"]
 
+# The area the app covers. A place outside it is an error.
+# Keep it the same as BBOX in docs/js/app.js.
 WEIBDEH_GEOM = {
     "min_lat": 31.948,
     "max_lat": 31.966,
@@ -31,13 +36,13 @@ WEIBDEH_GEOM = {
 
 
 def read_features(path, layer):
-    # return features as a list
+    """Return every feature in the layer as a list."""
     with fiona.open(path, layer=layer) as src:
         return list(src)
 
 
 def ticked(props, field_dict):
-    # returns a list of ticked fields
+    """Return the labels of the fields that are ticked (1)."""
     labels = []
     for field, label in field_dict.items():
         if props[field]:
@@ -46,11 +51,13 @@ def ticked(props, field_dict):
 
 
 def to_place(feat):
-    # return feature as a clean place
+    """Turn one gpkg feature into a plain place dict for the app."""
     props = feat.properties
 
+    # A point's coordinates are (x, y), which means (lon, lat).
     x, y = feat.geometry.coordinates
 
+    # Keep only the photo fields that have a value.
     photos = []
     for photo_field in PHOTO_FIELDS:
         value = props[photo_field]
@@ -64,7 +71,7 @@ def to_place(feat):
         "id": feat.id,
         "name": props["name"],
         "category": props["category"],
-        "lat": round(y, 6),
+        "lat": round(y, 6),  # 6 decimals is about 10 cm, plenty
         "lon": round(x, 6),
         "interests": interests,
         "times": times,
@@ -84,8 +91,13 @@ def to_place(feat):
 
 
 def check_place(place):
-    # return a list of problems in a place
+    """Return a list of (level, message) problems for one place.
 
+    Levels:
+      error   - the place is broken and is left out
+      skip    - the place is fine but shouldn't be listed
+      warning - the place is kept, but something is missing
+    """
     problems = []
 
     if not place["name"]:
@@ -119,11 +131,14 @@ def load_places(gpkg, layer):
     for feat in feats:
         place = to_place(feat)
         problems = check_place(place)
-        label = place["name"] or f"id {place['id']}"
+        label = place["name"] or f"id {place['id']}"  # use the id if there's no name
 
+        # One line per problem, lined up in columns.
         for level, message in problems:
             print(f"{label:<20} | {level:<7} | {message}")
 
+        # Count the place once. An error beats a skip.
+        # Warnings don't stop a place from being kept.
         levels = [level for level, message in problems]
         if "warning" in levels:
             warnings += 1
@@ -143,10 +158,6 @@ def load_places(gpkg, layer):
 
 
 def write_json(data, path):
+    """Save data as readable JSON. Arabic text is kept as is, not escaped."""
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
-
-
-if __name__ == "__main__":
-    places = load_places(GPKG, LAYER)
-    write_json(places, "docs/places.json")

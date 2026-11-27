@@ -1,3 +1,7 @@
+# walk.py
+# Asks the OSRM walking server how many minutes it takes to walk between
+# every pair of places, and saves the answer to docs/walk_matrix.json.
+
 import json
 import requests
 import math
@@ -5,29 +9,31 @@ from builder.export import write_json
 from datetime import date
 from pathlib import Path
 
+# The URL says "driving", but this server only does walking routes.
 BASE_URL = "https://routing.openstreetmap.de/routed-foot/table/v1/driving"
+# The server asks every app to say who it is.
 HEADERS = {"User-Agent": "weibdeh-walks/0.1 (github.com/DanaAbumourh/weibdeh-walks)"}
 
 
-def read_json(path="docs/places.json"):
+def read_json(path):
+    """Load a JSON file."""
     with open(path, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
 def to_coordinate_string(places):
+    """Join the places as "lon,lat;lon,lat;...", the format OSRM wants."""
     coords = []
     for place in places:
         coords.append(f"{place['lon']},{place['lat']}")
     return ";".join(coords)
 
 
-def fetch_matrix(coords, sources=None):
-    params = {"annotations": "duration,distance"}
-    if sources is not None:
-        params["sources"] = sources
+def fetch_matrix(coords):
+    """Ask OSRM for the walking times and distances between the points."""
     response = requests.get(
         f"{BASE_URL}/{coords}",
-        params=params,
+        params={"annotations": "duration,distance"},
         headers=HEADERS,
         timeout=30,
     )
@@ -37,6 +43,7 @@ def fetch_matrix(coords, sources=None):
 
 
 def to_minutes(durations):
+    """Turn a table of seconds into whole minutes, rounded up. None stays None."""
     mins_durations = []
     for secs_list in durations:
         mins_list = []
@@ -63,6 +70,7 @@ def report_missing(minutes, places):
 
 
 def update_matrix(places, coords, path):
+    """Fetch the full matrix from OSRM and save it."""
     data = fetch_matrix(coords)
     if data["code"] != "Ok":
         print("OSRM problem:", data.get("message"))
@@ -70,10 +78,10 @@ def update_matrix(places, coords, path):
         minutes = to_minutes(data["durations"])
         write_json(
             data={
-                "ids": [place["id"] for place in places],
+                "ids": [place["id"] for place in places],  # the app checks this order
                 "minutes": minutes,
                 "metres": data["distances"],
-                "coords": coords,
+                "coords": coords,  # saved so we can tell later if the places moved
                 "source": "FOSSGIS OSRM foot",
                 "created": date.today().isoformat(),
             },
@@ -89,29 +97,3 @@ def is_up_to_date(path, coords):
     with open(path, "r", encoding="utf-8") as file:
         matrix_data = json.load(file)
     return matrix_data.get("coords") == coords
-
-
-def first_leg_minutes(start_lat, start_lon, coords):
-    first = f"{start_lon},{start_lat}"
-    coords_string = f"{first};{coords}"
-    data = fetch_matrix(coords_string, sources="0")
-    if data["code"] != "Ok":
-        raise RuntimeError(f"OSRM problem: {data.get('message')}")
-    else:
-        row = data["durations"][0][1:]
-        return to_minutes([row])[0]
-
-
-if __name__ == "__main__":
-    places_file = "docs/places.json"
-    walk_matrix_file = "docs/walk_matrix.json"
-    places = read_json(places_file)
-    coords = to_coordinate_string(places)
-
-    if is_up_to_date(walk_matrix_file, coords):
-        print("walking times are up to date, skipping")
-    else:
-        update_matrix(places, coords, walk_matrix_file)
-
-    # first = first_leg_minutes(31.9595, 35.9180, coords)
-    # print(first, len(first))

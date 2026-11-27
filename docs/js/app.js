@@ -126,19 +126,13 @@ document.getElementById("locate").addEventListener("click", () => {
 // ---------- Talking to the OSRM walking server ----------
 
 // "table" gives walking times between points. "route" gives the actual path along the streets.
+// The URLs say "driving", but this server only does walking routes.
 const OSRM_URL = "https://routing.openstreetmap.de/routed-foot/table/v1/driving";
 const OSRM_ROUTE_URL = "https://routing.openstreetmap.de/routed-foot/route/v1/driving";
 
-// Walking minutes from the start point to every place, in the same order as places.json.
-// A null means there is no walking route to that place.
-async function first_leg_minutes(start, places) {
-    // The start goes first, then every place. OSRM wants "lon,lat", joined with ";".
-    const coords = [`${start.lon},${start.lat}`]
-        .concat(places.map(p => `${p.lon},${p.lat}`))
-        .join(";");
-
-    // sources=0 means: only give me the times from the first point (the start).
-    const response = await fetch(`${OSRM_URL}/${coords}?sources=0&annotations=duration`, {
+// Send one request to OSRM and return its answer. Throws an error if anything goes wrong.
+async function ask_osrm(url) {
+    const response = await fetch(url, {
         signal: AbortSignal.timeout(10000), // give up after 10 seconds
     });
     if (!response.ok) {
@@ -149,6 +143,19 @@ async function first_leg_minutes(start, places) {
     if (data.code !== "Ok") {
         throw new Error(`OSRM problem: ${data.message}`);
     }
+    return data;
+}
+
+// Walking minutes from the start point to every place, in the same order as places.json.
+// A null means there is no walking route to that place.
+async function first_leg_minutes(start, places) {
+    // The start goes first, then every place. OSRM wants "lon,lat", joined with ";".
+    const coords = [`${start.lon},${start.lat}`]
+        .concat(places.map(p => `${p.lon},${p.lat}`))
+        .join(";");
+
+    // sources=0 means: only give me the times from the first point (the start).
+    const data = await ask_osrm(`${OSRM_URL}/${coords}?sources=0&annotations=duration`);
 
     // We get one row of seconds. Drop the first value (start to itself),
     // then turn seconds into minutes, rounded up. Keep null as null.
@@ -169,21 +176,12 @@ function route_points(start, route, places) {
 // Ask OSRM for the walking path through those points, following the real streets.
 async function street_line(points) {
     const coords = points.map(([lat, lon]) => `${lon},${lat}`).join(";");
-    const response = await fetch(`${OSRM_ROUTE_URL}/${coords}?overview=full&geometries=geojson`, {
-        signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-    if (data.code !== "Ok") {
-        throw new Error(`OSRM problem: ${data.message}`);
-    }
+    const data = await ask_osrm(`${OSRM_ROUTE_URL}/${coords}?overview=full&geometries=geojson`);
 
     // OSRM gives [lon, lat] but Leaflet wants [lat, lon], so swap each pair.
     return data.routes[0].geometry.coordinates.map(([lon, lat]) => [lat, lon]);
 }
+
 
 // ---------- The place details panel ----------
 
@@ -231,6 +229,7 @@ document.getElementById("stop-photo").addEventListener("error", (event) => {
 document.getElementById("stop-close").addEventListener("click", () => {
     document.getElementById("stop-view").hidden = true;
 });
+
 
 // ---------- The "Build route" button ----------
 
