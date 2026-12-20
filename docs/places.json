@@ -1,42 +1,60 @@
 [
   {
-    "id": "1",
-    "name": "Sample Gallery 1",
+    "id": "2",
+    "name": "Jordan National Gallery",
     "category": "gallery",
-    "lat": 31.959096,
-    "lon": 35.918631,
+    "lat": 31.958102,
+    "lon": 35.915338,
     "interests": [
-      "history",
-      "art"
+      "art",
+      "quiet"
     ],
     "times": [
       "morning",
       "afternoon"
     ],
-    "hidden_level": 1,
     "visit_minutes": 60,
     "photos": [
-      "DCIM/1.jpg",
-      "DCIM/3.jpg"
+      "photos/20261212071806869_image_0001.jpg",
+      "photos/jordan_national_gallery_15.jpg",
+      "photos/jordan_national_gallery_6.jpg"
     ],
-    "status": "open",
-    "ok_to_list": "public",
-    "price": "$",
-    "opening_hours": "Sat-Thu 09:00-17:00",
-    "step_free": "yes",
-    "what_it_is": "SAMPLE TEXT. A fake gallery used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this gallery.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
-    "local_story": "SAMPLE TEXT. A short local story would go here."
+    "what_it_is": "Jordan's national art museum. It shows modern art from Jordan, the Arab world and other countries, in a few buildings around a small park.",
+    "why_nice": "A calm place to see a lot of good art in one visit. The park between the buildings is nice for a short rest.",
+    "tip": "Tickets are 7 JD for visitors and 1 JD for Jordanians and residents. Hours are shorter in Ramadan.",
+    "local_story": "The Royal Society of Fine Arts opened the gallery in 1980."
   },
   {
-    "id": "2",
-    "name": "Sample Park 1",
-    "category": "viewpoint",
-    "lat": 31.958723,
-    "lon": 35.919501,
+    "id": "3",
+    "name": "Wijdan Artspace",
+    "category": "gallery",
+    "lat": 31.958358,
+    "lon": 35.914516,
     "interests": [
-      "views",
+      "art",
+      "quiet"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212074911962_image_0001.jpg"
+    ],
+    "what_it_is": "A small art space in the garden of the Jordan National Gallery. It has changing shows, talks and events.",
+    "why_nice": "It is quieter than the main gallery, and the garden around it is green and shady.",
+    "tip": "Maisha's Table, a breakfast and bakery spot, is by the same gate. Good for a coffee before or after.",
+    "local_story": null
+  },
+  {
+    "id": "4",
+    "name": "Our Lady of the Annunciation Church",
+    "category": "landmark",
+    "lat": 31.955356,
+    "lon": 35.924606,
+    "interests": [
+      "history",
       "quiet"
     ],
     "times": [
@@ -44,308 +62,660 @@
       "afternoon",
       "sunset"
     ],
-    "hidden_level": 1,
-    "visit_minutes": 20,
+    "visit_minutes": 10,
     "photos": [
-      "DCIM/2.jpg"
+      "photos/20261212080708850_image_0001.jpg",
+      "photos/our_lady_church.jpg"
     ],
-    "status": "open",
-    "ok_to_list": "public",
-    "price": "free",
-    "opening_hours": "Always open",
-    "step_free": "yes",
-    "what_it_is": "SAMPLE TEXT. A fake viewpoint used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this viewpoint.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
-    "local_story": null
+    "what_it_is": "A Catholic church in white stone, with tall pointed arches on the front.",
+    "why_nice": "The white stone and arches look lovely in the morning light. It is a quiet corner of the hill.",
+    "tip": "The gate is often closed, but you can see it well from the street. If you go in for mass, keep quiet and dress modestly.",
+    "local_story": "The first stone was blessed in 1961 and the church was opened in 1963. It belongs to the Latin Patriarchate of Jerusalem."
   },
   {
-    "id": "3",
-    "name": "Sample Cafe 1",
-    "category": "cafe",
-    "lat": 31.958477,
-    "lon": 35.920388,
+    "id": "5",
+    "name": "Manara Arts and Culture Cafe ",
+    "category": "café",
+    "lat": 31.95515,
+    "lon": 35.924221,
     "interests": [
       "food",
+      "views",
+      "art",
       "quiet"
     ],
     "times": [
       "morning",
-      "afternoon"
+      "afternoon",
+      "sunset",
+      "evening"
     ],
-    "hidden_level": 2,
-    "visit_minutes": 30,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "yes",
-    "price": "$$",
-    "opening_hours": "Daily 08:00-23:00",
-    "step_free": "partly",
-    "what_it_is": "SAMPLE TEXT. A fake cafe used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this cafe.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
-    "local_story": null
-  },
-  {
-    "id": "4",
-    "name": "Sample Bakery 1",
-    "category": "bakery",
-    "lat": 31.958226,
-    "lon": 35.921283,
-    "interests": [
-      "food"
+    "visit_minutes": 60,
+    "photos": [
+      "photos/20261212080902564_image_0001.jpg",
+      "photos/20261212081003619_image_0001.jpg",
+      "photos/almanara.jpg"
     ],
-    "times": [
-      "morning"
-    ],
-    "hidden_level": 2,
-    "visit_minutes": 10,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "yes",
-    "price": "$",
-    "opening_hours": "Daily 06:00-14:00",
-    "step_free": "yes",
-    "what_it_is": "SAMPLE TEXT. A fake bakery used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this bakery.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
-    "local_story": "SAMPLE TEXT. A short local story would go here."
-  },
-  {
-    "id": "5",
-    "name": "Sample Mural 1",
-    "category": "mural",
-    "lat": 31.957659,
-    "lon": 35.922254,
-    "interests": [
-      "art"
-    ],
-    "times": [
-      "morning",
-      "afternoon"
-    ],
-    "hidden_level": 2,
-    "visit_minutes": 10,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "public",
-    "price": "free",
-    "opening_hours": "Always visible",
-    "step_free": "yes",
-    "what_it_is": "SAMPLE TEXT. A fake mural used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this mural.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
+    "what_it_is": "A cafe and arts center over a few floors. It has a library, art classes, a small shop with local goods and changing shows.",
+    "why_nice": "The terrace looks out over the city. Many people come to read or work here, so it is calm in the day.",
+    "tip": "They have plant milk and they mark the vegan and gluten free sweets. Wifi is free.",
     "local_story": null
   },
   {
     "id": "6",
-    "name": "Sample Shop 1",
-    "category": "shop",
-    "lat": 31.956644,
-    "lon": 35.923723,
+    "name": "Jordan Heritage Gallery",
+    "category": "gallery",
+    "lat": 31.955503,
+    "lon": 35.925049,
     "interests": [
-      "art",
-      "shopping"
+      "history",
+      "food",
+      "art"
     ],
     "times": [
+      "morning",
       "afternoon",
+      "sunset",
       "evening"
     ],
-    "hidden_level": 3,
-    "visit_minutes": 20,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "yes",
-    "price": "$$",
-    "opening_hours": "Sat-Thu 11:00-20:00",
-    "step_free": "no",
-    "what_it_is": "SAMPLE TEXT. A fake shop used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this shop.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212082553929_image_0001.jpg",
+      "photos/20261212082603853_image_0001.jpg"
+    ],
+    "what_it_is": "A gallery and restaurant run by Jordan Heritage, a non profit group started in 2014. It is in an old stone house with a courtyard.",
+    "why_nice": "You can look at art and crafts about Jordan's past, then eat local food in the same place.",
+    "tip": "In summer you can eat outside in the courtyard. They also sell handmade crafts and clothes inside.",
     "local_story": null
   },
   {
     "id": "7",
-    "name": "Sample Church 1",
-    "category": "landmark",
-    "lat": 31.956833,
-    "lon": 35.925216,
+    "name": "Gérard Ice Cream",
+    "category": "café",
+    "lat": 31.956207,
+    "lon": 35.92514,
     "interests": [
-      "history",
-      "quiet"
-    ],
-    "times": [
-      "morning",
-      "afternoon"
-    ],
-    "hidden_level": 1,
-    "visit_minutes": 20,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "public",
-    "price": "free",
-    "opening_hours": "Check before visiting",
-    "step_free": "partly",
-    "what_it_is": "SAMPLE TEXT. A fake landmark used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this landmark.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
-    "local_story": "SAMPLE TEXT. A short local story would go here."
-  },
-  {
-    "id": "8",
-    "name": "Sample Square 1",
-    "category": "landmark",
-    "lat": 31.956007,
-    "lon": 35.925893,
-    "interests": [
-      "history",
-      "food",
-      "views"
+      "food"
     ],
     "times": [
       "afternoon",
       "sunset",
       "evening"
     ],
-    "hidden_level": 1,
-    "visit_minutes": 20,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "public",
-    "price": "free",
-    "opening_hours": "Always open",
-    "step_free": "yes",
-    "what_it_is": "SAMPLE TEXT. A fake landmark used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this landmark.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
+    "visit_minutes": 10,
+    "photos": [
+      "photos/20261212082736838_image_0001.jpg"
+    ],
+    "what_it_is": "An ice cream shop from a local chain that has been in Amman for about 30 years.",
+    "why_nice": "A good stop for something sweet on a walk, with lots of flavors to pick from.",
+    "tip": "People like the pistachio and the berry flavors. Legacy, a small antiques shop, is right next door.",
+    "local_story": null
+  },
+  {
+    "id": "8",
+    "name": "Del Grano Bistro Caffe",
+    "category": "café",
+    "lat": 31.956662,
+    "lon": 35.923727,
+    "interests": [
+      "food"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 60,
+    "photos": [
+      "photos/20261212083103691_image_0001.jpg"
+    ],
+    "what_it_is": "A bistro and cafe in an old stone building, with a terrace under a big tree.",
+    "why_nice": "The terrace is green and pretty, with flowers and small lights. Nice for a long breakfast or lunch.",
+    "tip": "Sit on the terrace when the weather is good.",
     "local_story": null
   },
   {
     "id": "9",
-    "name": "Sample Restaurant 1",
+    "name": "Al Afghani",
+    "category": "shop",
+    "lat": 31.956346,
+    "lon": 35.924671,
+    "interests": [
+      "shopping"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 20,
+    "photos": [
+      "photos/20261212083443554_image_0001.jpg",
+      "photos/afghani_1.jpg",
+      "photos/afghani_2.jpg"
+    ],
+    "what_it_is": "A bazaar full of old style things: copper pots, lamps, jewelry, rugs and scarves.",
+    "why_nice": "Fun to look around even if you don't buy. The front of the shop is covered in carved Arabic letters.",
+    "tip": "Good for gifts like scarves, small lamps and copper pieces.",
+    "local_story": null
+  },
+  {
+    "id": "10",
+    "name": "Papaya Thai Cuisine",
     "category": "restaurant",
-    "lat": 31.956373,
-    "lon": 35.926916,
+    "lat": 31.9563,
+    "lon": 35.924908,
     "interests": [
       "food"
     ],
     "times": [
       "afternoon",
+      "sunset",
       "evening"
     ],
-    "hidden_level": 2,
     "visit_minutes": 60,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "yes",
-    "price": "$$$",
-    "opening_hours": "Daily 12:00-00:00",
-    "step_free": "partly",
-    "what_it_is": "SAMPLE TEXT. A fake restaurant used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this restaurant.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
+    "photos": [
+      "photos/20261212083547671_image_0001.jpg"
+    ],
+    "what_it_is": "A small Thai restaurant with a few seats inside and tables on the sidewalk.",
+    "why_nice": "Tasty Thai food for less than most Thai places in Amman. You can ask for your food mild or very spicy.",
+    "tip": "People like the pad thai and the curries.",
     "local_story": null
   },
   {
-    "id": "10",
-    "name": "Sample Bar 1",
-    "category": "bar",
-    "lat": 31.955611,
-    "lon": 35.927745,
+    "id": "11",
+    "name": "Rumi Cafe",
+    "category": "café",
+    "lat": 31.956138,
+    "lon": 35.925687,
+    "interests": [
+      "food"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212083816549_image_0001.jpg"
+    ],
+    "what_it_is": "A small, busy cafe on a corner, with a covered seating area on the side.",
+    "why_nice": "A favorite with people who live here. Good coffee and a nice spot to watch the street.",
+    "tip": "It opens early, around 7, so it is good for your first coffee of the day.",
+    "local_story": null
+  },
+  {
+    "id": "12",
+    "name": "Patisserie Fairouz",
+    "category": "bakery",
+    "lat": 31.956052,
+    "lon": 35.925789,
+    "interests": [
+      "food"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 10,
+    "photos": [
+      "photos/20261212083920766_image_0001.jpg",
+      "photos/20261212084004721_image_0002.jpg"
+    ],
+    "what_it_is": "A shop for pastries, cakes and Arabic sweets. The sign says it has been here since 1973.",
+    "why_nice": "A classic local spot. Easy to grab something sweet and keep walking.",
+    "tip": "Good for a box of sweets if you are visiting someone.",
+    "local_story": null
+  },
+  {
+    "id": "13",
+    "name": "Ronza Cafe and Restaurant ",
+    "category": "restaurant",
+    "lat": 31.956608,
+    "lon": 35.926021,
+    "interests": [
+      "food"
+    ],
+    "times": [
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 60,
+    "photos": [
+      "photos/20261212084357411_image_0002.jpg",
+      "photos/ronza_1.jpg",
+      "photos/ronza_2.jpg"
+    ],
+    "what_it_is": "A Greek cafe and restaurant in blue and white, with plants growing over the front.",
+    "why_nice": "It feels like a little piece of a Greek island in the middle of Amman.",
+    "tip": null,
+    "local_story": null
+  },
+  {
+    "id": "14",
+    "name": "Gilgamesh ",
+    "category": "café",
+    "lat": 31.957237,
+    "lon": 35.925355,
+    "interests": [
+      "food",
+      "art",
+      "quiet"
+    ],
+    "times": [
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212084627519_image_0002.jpg",
+      "photos/20261212084741293_image_0002.jpg"
+    ],
+    "what_it_is": "A small art cafe where anyone can come in and paint. They give you the materials.",
+    "why_nice": "A warm, simple place to meet local artists and try painting yourself.",
+    "tip": "Painting is free and you can take your work home. Look out for their art shows and book fairs.",
+    "local_story": "It is run by Arwa Dejaba, who wanted a place where everyone can belong and share their view."
+  },
+  {
+    "id": "15",
+    "name": "Paris Square ",
+    "category": "landmark",
+    "lat": 31.955836,
+    "lon": 35.927558,
+    "interests": [
+      "history"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 10,
+    "photos": [
+      "photos/20261212092252613_image_0002.jpg"
+    ],
+    "what_it_is": "A small green roundabout in the middle of Weibdeh, with trees, flags and a green Paris style water fountain.",
+    "why_nice": "It is the heart of the area. Cafes and shops are all around it, and it gets busy on summer nights.",
+    "tip": "Cars go around fast, so cross at the zebra crossing.",
+    "local_story": "It used to be called Hawooz Square. The city and the French Embassy fixed it up and gave it its new name. The fountain is a copy of the old Wallace fountains in Paris."
+  },
+  {
+    "id": "16",
+    "name": "Darat Abu Adnan",
+    "category": "landmark",
+    "lat": 31.956092,
+    "lon": 35.928066,
+    "interests": [
+      "history",
+      "art"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "visit_minutes": 10,
+    "photos": [
+      "photos/20261212092421924_image_0002.jpg"
+    ],
+    "what_it_is": "An old stone house fixed up by the family behind Al Ameed Coffee. It is named after the company's founder, Adel Daher, known as Abu Adnan.",
+    "why_nice": "A pretty old house with an arch and iron windows. It is used as a space for design and young local creatives.",
+    "tip": "Look out for events here during Amman Design Week.",
+    "local_story": "The Daher family restored the house to honor Abu Adnan. It was picked as one of the main places for Amman Design Week."
+  },
+  {
+    "id": "17",
+    "name": "Institut français",
+    "category": "landmark",
+    "lat": 31.956078,
+    "lon": 35.928103,
+    "interests": [
+      "art"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "visit_minutes": 20,
+    "photos": [
+      "photos/20261212093113215_image_0002.jpg",
+      "photos/institut_francais_1.jpg"
+    ],
+    "what_it_is": "The French cultural center in Amman. It has French and Arabic classes, a library, a cafe and lots of events.",
+    "why_nice": "The wall outside has a bright painted mural, and there is often a film, talk or show on.",
+    "tip": "Scan the QR code next to the mural. It is an animated mural.",
+    "local_story": "It has been at the top of Weibdeh since it opened in 1963."
+  },
+  {
+    "id": "18",
+    "name": "Café Kepi",
+    "category": "café",
+    "lat": 31.956025,
+    "lon": 35.927643,
     "interests": [
       "food",
       "nightlife"
     ],
     "times": [
+      "morning",
+      "afternoon",
+      "sunset",
       "evening"
     ],
-    "hidden_level": 3,
-    "visit_minutes": 60,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "yes",
-    "price": "$$$",
-    "opening_hours": "Daily 18:00-01:00",
-    "step_free": "no",
-    "what_it_is": "SAMPLE TEXT. A fake bar used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this bar.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
-    "local_story": "SAMPLE TEXT. A short local story would go here."
-  },
-  {
-    "id": "11",
-    "name": "Sample Viewpoint 1",
-    "category": "viewpoint",
-    "lat": 31.95462,
-    "lon": 35.928941,
-    "interests": [
-      "views",
-      "quiet"
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212093555842_image_0002.jpg"
     ],
-    "times": [
-      "sunset"
-    ],
-    "hidden_level": 3,
-    "visit_minutes": 20,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "public",
-    "price": "free",
-    "opening_hours": "Always open",
-    "step_free": "no",
-    "what_it_is": "SAMPLE TEXT. A fake viewpoint used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this viewpoint.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
+    "what_it_is": "A cafe and restaurant on the corner of Paris Square.",
+    "why_nice": "It stays open late, so it is good for a late coffee or a bite after a walk.",
+    "tip": "Get a table by the big windows to watch the square.",
     "local_story": null
   },
   {
-    "id": "12",
-    "name": "Sample Stay 1",
-    "category": "stay",
-    "lat": 31.954853,
-    "lon": 35.930239,
-    "interests": [],
-    "times": [
-      "morning"
+    "id": "19",
+    "name": "Rakwet Arab",
+    "category": "café",
+    "lat": 31.9561,
+    "lon": 35.927532,
+    "interests": [
+      "food",
+      "nightlife"
     ],
-    "hidden_level": 2,
-    "visit_minutes": 10,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "yes",
-    "price": "$$",
-    "opening_hours": "Reception 24h",
-    "step_free": "yes",
-    "what_it_is": "SAMPLE TEXT. A fake stay used to test the app.",
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this stay.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
-    "local_story": null
+    "times": [
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212093637755_image_0002.jpg",
+      "photos/rakwet_alarab.jpg"
+    ],
+    "what_it_is": "An old style Arab cafe with painted tiles, a wooden ceiling and tables out on the sidewalk.",
+    "why_nice": "It feels like an old Amman cafe. A good place for tea, coffee and shisha.",
+    "tip": "Sit outside under the vines when the weather is nice.",
+    "local_story": "A rakweh is the small pot used to make Arabic coffee."
   },
   {
-    "id": "15",
-    "name": "Sample Stairway 1",
-    "category": "stairway",
-    "lat": 31.953901,
-    "lon": 35.931076,
+    "id": "20",
+    "name": "Dimitri’s Coffee",
+    "category": "café",
+    "lat": 31.956559,
+    "lon": 35.926487,
     "interests": [
-      "history",
-      "views"
+      "food"
     ],
     "times": [
       "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212093936773_image_0002.jpg"
+    ],
+    "what_it_is": "A specialty coffee shop that roasts its own beans.",
+    "why_nice": "Good coffee made with care, and a bright room to sit in.",
+    "tip": null,
+    "local_story": "Three brothers started Dimitri's in 2014. They have a few shops around Amman."
+  },
+  {
+    "id": "21",
+    "name": "Oliva Pizza and Pasta ",
+    "category": "restaurant",
+    "lat": 31.9569,
+    "lon": 35.926102,
+    "interests": [
+      "food"
+    ],
+    "times": [
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 60,
+    "photos": [
+      "photos/20261212094106420_image_0002.jpg"
+    ],
+    "what_it_is": "A small Italian place for pizza and pasta, with green doors and tables outside.",
+    "why_nice": "Simple and easy. Good when you want a filling meal.",
+    "tip": null,
+    "local_story": null
+  },
+  {
+    "id": "22",
+    "name": "Ras Beirut Snacks",
+    "category": "restaurant",
+    "lat": 31.956601,
+    "lon": 35.926184,
+    "interests": [
+      "food"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "visit_minutes": 20,
+    "photos": [
+      "photos/20261212094225956_image_0002.jpg"
+    ],
+    "what_it_is": "A small Lebanese snack shop for quick sandwiches. They also do Arabic breakfast.",
+    "why_nice": "Fast and filling. Good for a quick bite between stops.",
+    "tip": null,
+    "local_story": null
+  },
+  {
+    "id": "23",
+    "name": "Dar Ne’emeh",
+    "category": "café",
+    "lat": 31.956351,
+    "lon": 35.926925,
+    "interests": [
+      "food",
+      "art",
+      "shopping"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212094425359_image_0002.jpg"
+    ],
+    "what_it_is": "A cafe and craft shop run by the Princess Taghrid Institute. They also hold workshops, movie nights and book clubs.",
+    "why_nice": "Your money helps the local women and young people who make the food and crafts.",
+    "tip": "People like the breakfast here.",
+    "local_story": "This is the second Dar Ne'meh. The first one is at the Citadel."
+  },
+  {
+    "id": "24",
+    "name": "Beit Sitti",
+    "category": "restaurant",
+    "lat": 31.954023,
+    "lon": 35.929502,
+    "interests": [
+      "history",
+      "food"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "visit_minutes": 60,
+    "photos": [
+      "photos/20261212095152460_image_0002.jpg"
+    ],
+    "what_it_is": "A cooking school in an old family house. You cook a full Arabic meal with the hosts, then sit down and eat it together.",
+    "why_nice": "It feels like cooking at your grandmother's house. You learn real home dishes like maqluba.",
+    "tip": "Book ahead. A class takes a few hours, so plan the rest of your day around it.",
+    "local_story": "Three sisters started it in 2010 in their late grandmother's house. Beit Sitti means grandma's house."
+  },
+  {
+    "id": "25",
+    "name": "Dar Al-Anda",
+    "category": "gallery",
+    "lat": 31.953458,
+    "lon": 35.928255,
+    "interests": [
+      "history",
+      "views",
+      "art"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212095457203_image_0002.jpg",
+      "photos/20261212095514501_image_0002.jpg"
+    ],
+    "what_it_is": "An art gallery in two old stone villas from the 1930s. It shows art from the Arab world.",
+    "why_nice": "The houses are lovely, and the terrace looks down over the street.",
+    "tip": "Check what show is on before you go.",
+    "local_story": "It opened in 1998."
+  },
+  {
+    "id": "26",
+    "name": "Al Saadi Mosque ",
+    "category": "landmark",
+    "lat": 31.95376,
+    "lon": 35.928615,
+    "interests": [
+      "history",
+      "quiet"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
       "sunset"
     ],
-    "hidden_level": 2,
-    "visit_minutes": 20,
-    "photos": [],
-    "status": "open",
-    "ok_to_list": "public",
-    "price": "free",
-    "opening_hours": "Always open",
-    "step_free": "no",
-    "what_it_is": null,
-    "why_nice": "SAMPLE TEXT. Why someone would enjoy this stairway.",
-    "tip": "SAMPLE TEXT. A short practical tip.",
+    "visit_minutes": 10,
+    "photos": [
+      "photos/20261212095639429_image_0002.jpg",
+      "photos/20261212095649644_image_0002.jpg",
+      "photos/alsaadi_mosque.jpg"
+    ],
+    "what_it_is": "A small neighborhood mosque in light stone, with an arched doorway and its name carved over the door.",
+    "why_nice": "A simple, old style mosque. The carved stone around the door is lovely.",
+    "tip": "Dress modestly. Don't go in during prayer time, and ask before you take photos inside.",
     "local_story": null
+  },
+  {
+    "id": "27",
+    "name": "Jadal for Knowledge and Culture",
+    "category": "café",
+    "lat": 31.953752,
+    "lon": 35.9286,
+    "interests": [
+      "food",
+      "art",
+      "quiet"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 30,
+    "photos": [
+      "photos/20261212100651866_image_0002.jpg"
+    ],
+    "what_it_is": "A cultural space and cafe in an old house on the Kalha stairs. It holds talks, classes and events.",
+    "why_nice": "Young people come here to read, talk and learn. It feels open and friendly.",
+    "tip": null,
+    "local_story": "Jadal means debate in Arabic. The idea is a place for open talk and learning."
+  },
+  {
+    "id": "28",
+    "name": "Al Kalha Stairs",
+    "category": "stairway",
+    "lat": 31.952779,
+    "lon": 35.931951,
+    "interests": [
+      "history",
+      "views",
+      "art"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 20,
+    "photos": [
+      "photos/20261212100834182_image_0002.jpg",
+      "photos/alkalha_stairs.jpg",
+      "photos/alkalha_stairs_2.jpg"
+    ],
+    "what_it_is": "An old public stairway that links downtown Amman with Weibdeh. It has 112 steps, with cafes, shops and murals along the way.",
+    "why_nice": "A pretty walk with flowers, painted walls and small cafes. The view gets better as you climb.",
+    "tip": "It is much easier to walk down from Weibdeh than to climb up from downtown.",
+    "local_story": "The stairs were first called Al-Manhal Stairs, after a family who lived there. In the 1930s people started calling them Al Kalha, after a restaurant at the bottom."
+  },
+  {
+    "id": "29",
+    "name": "Armagan",
+    "category": "shop",
+    "lat": 31.952793,
+    "lon": 35.931714,
+    "interests": [
+      "art",
+      "shopping"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "evening"
+    ],
+    "visit_minutes": 20,
+    "photos": [
+      "photos/20261212101001249_image_0002.jpg"
+    ],
+    "what_it_is": "A small shop on the Kalha stairs for handmade things: bags, cards, clothes and gifts from across the Arab world.",
+    "why_nice": "It gives local makers a place to sell their work. Prices go from small to big, so there is something for most budgets.",
+    "tip": "Good for small gifts like cards and accessories.",
+    "local_story": "Two young men, Mokhled Weshah and Ahmed Hassnat, opened it so local makers could sell without going through big stores."
+  },
+  {
+    "id": "30",
+    "name": "Darat Al Funun",
+    "category": "gallery",
+    "lat": 31.953646,
+    "lon": 35.930502,
+    "interests": [
+      "history",
+      "views",
+      "art",
+      "quiet"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "sunset"
+    ],
+    "visit_minutes": 60,
+    "photos": [
+      "photos/20261212101350544_image_0002.jpg",
+      "photos/20261212101408580_image_0002.jpg",
+      "photos/20261212101441697_image_0003.jpg"
+    ],
+    "what_it_is": "An arts center in old houses and gardens on the hill. It has art shows, a library and talks.",
+    "why_nice": "Beautiful old houses, quiet gardens and a great view over downtown. A good place to slow down.",
+    "tip": "There are ruins of an old church in the garden, so walk around outside too.",
+    "local_story": "It is run by the Khalid Shoman Foundation. One of the houses is said to be where Lawrence of Arabia stayed in the 1920s."
   }
 ]

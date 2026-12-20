@@ -30,10 +30,10 @@ def to_coordinate_string(places):
 
 
 def fetch_matrix(coords):
-    """Ask OSRM for the walking times and distances between the points."""
+    """Ask OSRM for the walking times between the points."""
     response = requests.get(
         f"{BASE_URL}/{coords}",
-        params={"annotations": "duration,distance"},
+        params={"annotations": "duration"},
         headers=HEADERS,
         timeout=30,
     )
@@ -80,7 +80,6 @@ def update_matrix(places, coords, path):
             data={
                 "ids": [place["id"] for place in places],  # the app checks this order
                 "minutes": minutes,
-                "metres": data["distances"],
                 "coords": coords,  # saved so we can tell later if the places moved
                 "source": "FOSSGIS OSRM foot",
                 "created": date.today().isoformat(),
@@ -94,6 +93,4 @@ def is_up_to_date(path, coords):
     """True if the matrix file exists and has these exact coordinates."""
     if not Path(path).exists():
         return False
-    with open(path, "r", encoding="utf-8") as file:
-        matrix_data = json.load(file)
-    return matrix_data.get("coords") == coords
+    return read_json(path).get("coords") == coords

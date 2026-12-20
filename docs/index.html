@@ -76,7 +76,8 @@
       <!-- Details of one place. Hidden until the visitor taps a place. -->
       <section id="stop-view" class="card" hidden>
         <button type="button" id="stop-close" class="close" aria-label="Close">×</button>
-        <img id="stop-photo" alt="" hidden>
+        <!-- app.js puts the photos here. Swipe or scroll sideways to see them all. -->
+        <div id="stop-photos" role="group" aria-label="Photos" tabindex="0"></div>
         <h2 id="stop-name"></h2>
 
         <div id="stop-what-block">
@@ -87,6 +88,11 @@
         <div id="stop-why-block">
           <h3>Why it's nice</h3>
           <p id="stop-why"></p>
+        </div>
+
+        <div id="stop-story-block">
+          <h3>Local story</h3>
+          <p id="stop-story"></p>
         </div>
 
         <div id="stop-tip-block" class="tip">

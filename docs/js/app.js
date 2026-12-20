@@ -35,7 +35,7 @@ check_same_order(places, matrix);
 
 // One colour per kind of place. Similar kinds share a colour so the map stays calm.
 const CATEGORY_COLORS = {
-    cafe: "#c0392b",
+    café: "#c0392b",
     restaurant: "#c0392b",
     bakery: "#c0392b",
     bar: "#8e44ad",
@@ -79,7 +79,7 @@ let startMarker = null;  // the yellow circle that shows the start on the map
 let routeLayers = [];    // the numbered markers and the line of the current route, so we can remove them later
 
 // Save a new start point and show it on the map.
-function setStart(lat, lon) {
+function set_start(lat, lon) {
     const inside = BBOX.minLat <= lat && lat <= BBOX.maxLat &&
         BBOX.minLon <= lon && lon <= BBOX.maxLon;
     if (!inside) {
@@ -103,7 +103,7 @@ function setStart(lat, lon) {
 
 // Way 1: the visitor taps the map. (Leaflet calls the longitude "lng" here.)
 map.on("click", (event) => {
-    setStart(event.latlng.lat, event.latlng.lng);
+    set_start(event.latlng.lat, event.latlng.lng);
 });
 
 // Way 2: the visitor presses "Use my location".
@@ -112,7 +112,7 @@ document.getElementById("locate").addEventListener("click", () => {
     document.getElementById("start-status").textContent = "Finding your location...";
     navigator.geolocation.getCurrentPosition(
         // It worked: use the position.
-        (position) => setStart(position.coords.latitude, position.coords.longitude),
+        (position) => set_start(position.coords.latitude, position.coords.longitude),
         // It failed or the visitor said no: ask them to tap the map instead.
         () => {
             document.getElementById("start-status").textContent =
@@ -164,10 +164,10 @@ async function first_leg_minutes(start, places) {
 }
 
 // The start point and every stop, in route order, as [lat, lon] pairs.
-function route_points(start, route, places) {
+function route_points(start, route) {
     const points = [[start.lat, start.lon]];
     for (const stop of route) {
-        const place = places.find(p => p.id === stop.id);
+        const place = find_place(stop.id);
         points.push([place.lat, place.lon]);
     }
     return points;
@@ -196,23 +196,30 @@ function fill_block(blockId, textId, text) {
     }
 }
 
+// Show all the photos of a place, side by side.
+function show_photos(place) {
+    const strip = document.getElementById("stop-photos");
+    strip.replaceChildren(); // remove the photos of the previous place
+
+    for (const path of place.photos) {
+        const photo = document.createElement("img");
+        photo.src = path;
+        photo.alt = place.name;
+        // If a photo can't be loaded, remove it instead of showing a broken image.
+        photo.addEventListener("error", () => photo.remove());
+        strip.append(photo);
+    }
+}
+
 // Open the details panel for one place.
 function show_stop(place) {
     document.getElementById("stop-name").textContent = place.name;
 
+    show_photos(place);
     fill_block("stop-what-block", "stop-what", place.what_it_is);
     fill_block("stop-why-block", "stop-why", place.why_nice);
+    fill_block("stop-story-block", "stop-story", place.local_story);
     fill_block("stop-tip-block", "stop-tip", place.tip);
-
-    // The photo: show the first one if the place has any.
-    const photo = document.getElementById("stop-photo");
-    if (place.photos.length > 0) {
-        photo.src = place.photos[0];
-        photo.alt = place.name;
-        photo.hidden = false;
-    } else {
-        photo.hidden = true;
-    }
 
     // Show the panel and scroll down to it, so it's visible on a phone.
     const view = document.getElementById("stop-view");
@@ -220,15 +227,111 @@ function show_stop(place) {
     view.scrollIntoView({ behavior: "smooth" });
 }
 
-// If a photo can't be loaded, hide it instead of showing a broken image.
-document.getElementById("stop-photo").addEventListener("error", (event) => {
-    event.target.hidden = true;
-});
-
 // The Close button hides the panel again.
 document.getElementById("stop-close").addEventListener("click", () => {
     document.getElementById("stop-view").hidden = true;
 });
+
+
+// ---------- Showing the route ----------
+
+// Look up a place by its id.
+function find_place(id) {
+    return places.find(place => place.id === id);
+}
+
+// Remove the numbers and the line of the previous route, if there was one.
+function clear_route() {
+    for (const layer of routeLayers) {
+        map.removeLayer(layer);
+    }
+    routeLayers = [];
+}
+
+// Put a numbered circle (1, 2, 3...) on each stop, in route order.
+function draw_stops(route) {
+    route.forEach((stop, n) => {
+        const place = find_place(stop.id);
+        const numbered = new Marker([place.lat, place.lon], {
+            icon: new DivIcon({ className: "stop-number", html: String(n + 1), iconSize: [26, 26] }),
+        });
+        numbered.bindPopup(place.name);
+        numbered.on("click", () => show_stop(place));
+
+        map.addLayer(numbered);
+        routeLayers.push(numbered);
+    });
+}
+
+// Draw the route line. Real streets if OSRM answers, dashed straight lines if not.
+async function draw_line(route) {
+    const points = route_points(start, route);
+    let line;
+    try {
+        // Wait 1 second first: the server allows at most 1 request per second,
+        // and we just asked it for the first leg.
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        const streetPoints = await street_line(points);
+        line = new Polyline(streetPoints, { color: "#222", weight: 4, opacity: 0.8 });
+    } catch (error) {
+        console.error(error);
+        line = new Polyline(points, { color: "#222", weight: 3, dashArray: "6 8" });
+    }
+    map.addLayer(line);
+    routeLayers.push(line);
+
+    // Zoom the map so the whole route fits on screen, with a small margin.
+    map.fitBounds(line.getBounds(), { padding: [30, 30] });
+}
+
+// Make one row of the route list: the name, the minutes and a "Walk there" link.
+function stop_row(stop) {
+    const place = find_place(stop.id);
+
+    // The stop name is a button that opens its details.
+    const nameButton = document.createElement("button");
+    nameButton.type = "button";
+    nameButton.className = "stop-link";
+    nameButton.textContent = stop.name;
+    nameButton.addEventListener("click", () => show_stop(place));
+
+    // The walking and visiting minutes, in small grey text under the name.
+    const meta = document.createElement("span");
+    meta.className = "stop-meta";
+    meta.textContent = `Walk ${stop.walk} min, visit ${stop.visit} min`;
+
+    // A link that opens Google Maps with walking directions to this stop.
+    // No origin is given, so Google starts from wherever the visitor is when they tap it.
+    // Google wants "lat,lon" here (lat first, like Leaflet).
+    const walkLink = document.createElement("a");
+    walkLink.href = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}&travelmode=walking`;
+    walkLink.textContent = "Walk there";
+    walkLink.target = "_blank";   // open in a new tab (or the Google Maps app on a phone)
+    walkLink.rel = "noopener";    // standard safety setting for links that open a new tab
+    walkLink.className = "walk-link";
+
+    // The name and minutes sit together on the left, the link on the right.
+    const info = document.createElement("div");
+    info.className = "stop-info";
+    info.append(nameButton, meta);
+
+    const row = document.createElement("li");
+    row.append(info, walkLink);
+    return row;
+}
+
+// Under the form: a summary line and the numbered list of stops.
+function show_results(route, minutes) {
+    const summary = summarise(route);
+    const summaryLine = document.createElement("p");
+    summaryLine.className = "summary";
+    summaryLine.textContent = `${summary.stops} stops, walking ${summary.walk} min, visiting ${summary.visit} min, total ${summary.total} of ${minutes} min`;
+
+    const list = document.createElement("ol");
+    list.append(...route.map(stop_row));
+
+    document.getElementById("results").replaceChildren(summaryLine, list);
+}
 
 
 // ---------- The "Build route" button ----------
@@ -264,91 +367,14 @@ document.getElementById("route-form").addEventListener("submit", async (event) =
     // Plan the route with the rules in itinerary.js.
     const route = plan_route(places, matrix.minutes, first_leg, interests, minutes, tod);
 
-    // Remove the numbers and the line of the previous route, if there was one.
-    for (const layer of routeLayers) {
-        map.removeLayer(layer);
-    }
-    routeLayers = [];
+    clear_route();
 
     if (route.length === 0) {
         results.textContent = "No places match those interests at this time of day. Try other interests or a longer walk.";
         return;
     }
 
-    // Put a numbered circle (1, 2, 3...) on each stop, in route order.
-    route.forEach((stop, n) => {
-        const place = places.find(p => p.id === stop.id);
-        const numbered = new Marker([place.lat, place.lon], {
-            icon: new DivIcon({ className: "stop-number", html: String(n + 1), iconSize: [26, 26] }),
-        });
-        numbered.bindPopup(place.name);
-
-        numbered.on("click", () => show_stop(place));
-
-        map.addLayer(numbered);
-        routeLayers.push(numbered);
-    });
-
-    // Draw the route line. Real streets if OSRM answers, dashed straight lines if not.
-    const points = route_points(start, route, places);
-    let line;
-    try {
-        // Wait 1 second first: the server allows at most 1 request per second,
-        // and we just asked it for the first leg.
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        const streetPoints = await street_line(points);
-        line = new Polyline(streetPoints, { color: "#222", weight: 4, opacity: 0.8 });
-    } catch (error) {
-        console.error(error);
-        line = new Polyline(points, { color: "#222", weight: 3, dashArray: "6 8" });
-    }
-    map.addLayer(line);
-    routeLayers.push(line);
-
-    // Zoom the map so the whole route fits on screen, with a small margin.
-    map.fitBounds(line.getBounds(), { padding: [30, 30] });
-
-    // Under the form: a summary line and the numbered list of stops.
-    const summary = summarise(route);
-    const list = document.createElement("ol");
-    for (const stop of route) {
-        const place = places.find(p => p.id === stop.id);
-        const item = document.createElement("li");
-
-        // The stop name is a button that opens its details.
-        const nameButton = document.createElement("button");
-        nameButton.type = "button";
-        nameButton.className = "stop-link";
-        nameButton.textContent = stop.name;
-        nameButton.addEventListener("click", () => show_stop(place));
-
-        // A link that opens Google Maps with walking directions to this stop.
-        // No origin is given, so Google starts from wherever the visitor is when they tap it.
-        // Google wants "lat,lon" here (lat first, like Leaflet).
-        const walkLink = document.createElement("a");
-        walkLink.href = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}&travelmode=walking`;
-        walkLink.textContent = "Walk there";
-        walkLink.target = "_blank";   // open in a new tab (or the Google Maps app on a phone)
-        walkLink.rel = "noopener";    // standard safety setting for links that open a new tab
-        walkLink.className = "walk-link";
-
-        // The walking and visiting minutes, in small grey text under the name.
-        const meta = document.createElement("span");
-        meta.className = "stop-meta";
-        meta.textContent = `Walk ${stop.walk} min, visit ${stop.visit} min`;
-
-        // The name and minutes sit together on the left, the link on the right.
-        const info = document.createElement("div");
-        info.className = "stop-info";
-        info.append(nameButton, meta);
-
-        item.append(info, walkLink);
-        list.appendChild(item);
-    }
-
-    const summaryLine = document.createElement("p");
-    summaryLine.className = "summary";
-    summaryLine.textContent = `${summary.stops} stops, walking ${summary.walk} min, visiting ${summary.visit} min, total ${summary.total} of ${minutes} min`;
-
-    results.replaceChildren(summaryLine, list);
+    draw_stops(route);
+    await draw_line(route);
+    show_results(route, minutes);
 });

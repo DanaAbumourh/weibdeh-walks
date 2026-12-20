@@ -75,14 +75,8 @@ def to_place(feat):
         "lon": round(x, 6),
         "interests": interests,
         "times": times,
-        "hidden_level": props["hidden_level"],
         "visit_minutes": props["visit_minutes"],
         "photos": photos,
-        "status": props["status"],
-        "ok_to_list": props["ok_to_list"],
-        "price": props["price"],
-        "opening_hours": props["opening_hours"],
-        "step_free": props["step_free"],
         "what_it_is": props["what_it_is"],
         "why_nice": props["why_nice"],
         "tip": props["tip"],
@@ -95,17 +89,12 @@ def check_place(place):
 
     Levels:
       error   - the place is broken and is left out
-      skip    - the place is fine but shouldn't be listed
       warning - the place is kept, but something is missing
     """
     problems = []
 
     if not place["name"]:
         problems.append(("error", "place has no name"))
-    if place["ok_to_list"] not in ["yes", "public"]:
-        problems.append(("skip", "it's not okay to list"))
-    if place["status"] == "closed":
-        problems.append(("skip", "place is closed"))
     if not place["interests"]:
         problems.append(("warning", "no interests ticked"))
     if not place["what_it_is"]:
@@ -124,7 +113,6 @@ def load_places(gpkg, layer):
     feats = read_features(gpkg, layer)
 
     kept = []
-    skipped = 0
     errors = 0
     warnings = 0
 
@@ -137,21 +125,18 @@ def load_places(gpkg, layer):
         for level, message in problems:
             print(f"{label:<20} | {level:<7} | {message}")
 
-        # Count the place once. An error beats a skip.
-        # Warnings don't stop a place from being kept.
+        # An error leaves the place out. A warning doesn't.
         levels = [level for level, message in problems]
         if "warning" in levels:
             warnings += 1
         if "error" in levels:
             errors += 1
-        elif "skip" in levels:
-            skipped += 1
         else:
             kept.append(place)
 
     print()
     print(
-        f"read {len(feats)} | kept {len(kept)} | skipped {skipped} "
+        f"read {len(feats)} | kept {len(kept)} "
         f"| errors {errors} | warnings {warnings}"
     )
     return kept

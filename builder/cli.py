@@ -1,11 +1,16 @@
 # cli.py
 # The command line for the data builder. Run it from the repo root:
-#   python -m builder export   (gpkg -> docs/places.json)
-#   python -m builder walk     (places.json -> docs/walk_matrix.json)
+#   python -m builder export --gpkg path/to/weibdeh.gpkg
+#     (gpkg -> docs/places.json and docs/photos/)
+#   python -m builder walk
+#     (places.json -> docs/walk_matrix.json)
 # The route planner itself runs in the browser (docs/js/itinerary.js).
+
+from pathlib import Path
 
 import typer
 from builder.export import write_json, load_places
+from builder.photos import export_photos
 from builder.walk import (
     read_json,
     to_coordinate_string,
@@ -23,10 +28,16 @@ def main():
 
 @app.command()
 def export(
-    gpkg: str = "data/sample.gpkg", layer: str = "places", out: str = "docs/places.json"
+    gpkg: str = typer.Option(...),  # "..." means it must be given
+    layer: str = "places",
+    out: str = "docs/places.json",
 ):
-    """Read the gpkg, check every place and write places.json."""
+    """Read the gpkg, check every place, and write places.json and the photos."""
     places = load_places(gpkg, layer)
+
+    # Photo paths in the gpkg start from the folder the gpkg is in.
+    export_photos(places, Path(gpkg).parent, Path(out).parent / "photos")
+
     write_json(places, out)
 
 

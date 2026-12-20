@@ -14,7 +14,7 @@ or French is planned.
 4. Press "Build route".
 
 The stops show up on the map as numbers, with a list under the form.
-Tap a stop to read about it, or "Walk there" to get directions in Google Maps.
+Tap a stop to see its photos and story, or "Walk there" to get directions in Google Maps.
 
 ## How the route is planned
 
@@ -22,9 +22,10 @@ From your start point, the app keeps adding the best next stop until
 your time runs out:
 
 - A place only counts if it matches one of your interests and suits the
-  time of day (morning, afternoon, sunset or evening).
+  time of day (morning, afternoon, sunset or evening). If you don't pick
+  any interests, every place counts.
 - The place that matches the most interests wins. If two places tie,
-  the closer one wins.
+  the one that takes less time (walk plus visit) wins.
 - Each stop uses up the walk there plus the visit.
 
 The route ends at the last stop. It doesn't loop back to the start.
@@ -33,11 +34,11 @@ The route ends at the last stop. It doesn't loop back to the start.
 
 - `docs/` is the web app: plain HTML and JavaScript with a Leaflet map.
 - `builder/` is Python that makes the app's data:
-  - `python -m builder export` reads the places from the GeoPackage
-    and writes `docs/places.json`.
-  - `python -m builder walk` gets the walking times between all places
-    and writes `docs/walk_matrix.json`.
-- `tools/` sets up the GeoPackage and the QField form used to collect places.
+  - `export` reads the places from the GeoPackage and writes
+    `docs/places.json`, with small copies of the photos in `docs/photos/`.
+  - `walk` gets the walking times between all places and writes
+    `docs/walk_matrix.json`.
+- `data/weibdeh.gpkg` is the GeoPackage with all the places, collected in QField.
 
 ## Running it
 
@@ -51,6 +52,15 @@ python -m http.server -d docs
 
 Then open http://localhost:8000. The page needs a local server, because
 it loads its data files with fetch.
+
+## Updating the places
+
+After changing the GeoPackage, run these and commit `data/` and `docs/`:
+
+```
+python -m builder export --gpkg data/weibdeh.gpkg
+python -m builder walk
+```
 
 ## Credits
 
