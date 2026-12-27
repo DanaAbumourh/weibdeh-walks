@@ -3,8 +3,7 @@
 A small web app that plans a walking route through the hidden spots of
 Jabal Al-Weibdeh, Amman. I collected every place on foot.
 
-**Status:** in development. Listening to each stop in English, Arabic
-or French is planned.
+**Status:** in development. 
 
 ## How to use it
 
